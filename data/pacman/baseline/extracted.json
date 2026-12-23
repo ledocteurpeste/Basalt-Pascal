@@ -1,0 +1,12 @@
+{
+  "Cargo.toml": 141,
+  "src/main.rs": 485,
+  "src/game.rs": 27316,
+  "src/maze.rs": 10336,
+  "src/pacman.rs": 7221,
+  "src/ghosts.rs": 16209,
+  "src/sound.rs": 1401,
+  "src/ui.rs": 1671,
+  "src/fruit.rs": 4169,
+  "src/highscore.rs": 1629
+}

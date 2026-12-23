@@ -1,0 +1,94 @@
+{
+  "name": "cache75",
+  "command": [
+    "<LLAMA_SERVER>",
+    "-m",
+    "<MODEL_DIR>/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18976",
+    "-np",
+    "1",
+    "-c",
+    "4352",
+    "-t",
+    "6",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-fitt",
+    "768",
+    "--no-warmup",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "--moe-cache-fit",
+    "--moe-cache-cpu-share",
+    "0.75"
+  ],
+  "rows": [
+    {
+      "prompt_id": "writing",
+      "repeat": 0,
+      "output": "# Growing Tomatoes in Containers on an Apartment Balcony: A Complete Guide\n\nGrowing your own tomatoes on a balcony is one of the most rewarding urban gardening experiences. With the right container, soil, and care routine, you can harvest fresh, flavorful tomatoes even in a compact apartment space. This guide walks you through every stage of the process.\n\n## Choosing the Right Container\n\nStart with a container that holds at least five gallons of soil per plant. A fabric grow bag, a food-grade plastic pot, or a glazed ceramic vessel all work well. Drainage holes are non-negotiable—tomatoes sitting in water will develop root rot within days. Drill additional holes if your container has fewer than three. Place saucers underneath to catch runoff and protect your balcony floor, or set pots on a tray filled with pebbles so the roots never sit directly in standing water.\n\nFor balcony gardeners, determinate (bush) varieties like Roma, Tiny Tim, or Cherry Gem are ideal because they stay compact and don't require sprawling support structures. Indeterminate varieties like Sun Gold or Big Boy can also work, but you'll need a sturdy stake or small cage at least four feet tall.\n\n## Soil Matters More Than You Think\n\nNever fill a container with garden soil. It compacts badly in pots and may carry diseases or weed seeds. Instead, use a high-quality potting mix labeled as a container or potting substrate. Look for one that includes perlite or vermiculite for drainage and coconut coir for moisture retention. Blend in a handful of slow-release granular fertilizer at planting time, and plan to supplement with liquid fertilizer every two weeks once flowering begins.\n\nWhen you plant, bury the stem up to the first set of true leaves. Tomatoes develop adventitious roots along buried stem sections, giving you a stronger, more drought-resilient root system.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 601.628,
+        "prompt_per_token_ms": 10.197084745762712,
+        "prompt_per_second": 98.06724421070827,
+        "predicted_n": 384,
+        "predicted_ms": 12273.684,
+        "predicted_per_token_ms": 32.04617232375979,
+        "predicted_per_second": 31.20497480626029
+      },
+      "finish": "length",
+      "ttft_ms": 632.8401059145108,
+      "elapsed": 12.906620234018192
+    },
+    {
+      "prompt_id": "code",
+      "repeat": 0,
+      "output": "# LRU Cache — Dictionary + Doubly Linked List\n\n## Complete Implementation\n\n```python\n\"\"\"\nLRU (Least Recently Used) Cache\n================================\nCombines:\n  - A hash map (dict) for O(1) key → node lookup\n  - A doubly linked list to maintain usage order\n\nMost-recently-used node sits at the HEAD; least-recently-used at the TAIL.\nOn eviction the tail node is removed.\n\"\"\"\n\nfrom typing import Optional\n\n\n# ──────────────────────────────────────────────\n#  Node for the Doubly Linked List\n# ──────────────────────────────────────────────\nclass Node:\n    \"\"\"Single entry in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int = -1, value: int = -1):\n        self.key = key\n        self.value = value\n        self.prev: Optional[\"Node\"] = None\n        self.next: Optional[\"Node\"] = None\n\n\n# ──────────────────────────────────────────────\n#  LRUCache\n# ──────────────────────────────────────────────\nclass LRUCache:\n    \"\"\"\n    LRU Cache with O(1) get and put.\n\n    Parameters\n    ----------\n    capacity : int  – maximum number of entries (must be > 0)\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(f\"Capacity must be a positive integer, got {capacity!r}\")\n\n        self.capacity = capacity\n        self.size = 0\n\n        # Hash map: key → Node\n        self.cache: dict[int, Node] = {}\n\n       ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 745.648,
+        "prompt_per_token_ms": 12.223737704918033,
+        "prompt_per_second": 81.8080381091346,
+        "predicted_n": 384,
+        "predicted_ms": 12206.23,
+        "predicted_per_token_ms": 31.87005221932115,
+        "predicted_per_second": 31.377419563616286
+      },
+      "finish": "length",
+      "ttft_ms": 774.8799159890041,
+      "elapsed": 12.981216605054215
+    },
+    {
+      "prompt_id": "reasoning",
+      "repeat": 0,
+      "output": "# Optimal Production Plan: Tables and Chairs\n\n## Setting Up the Problem\n\nLet me define:\n- **t** = number of tables produced\n- **c** = number of chairs produced\n\n**Objective:** Maximize profit = 90t + 55c\n\n**Constraints:**\n1. Carpentry: 4t + 3c ≤ 48\n2. Finishing: 2t + 1c ≤ 20\n3. t ≥ 0, c ≥ 0, integers\n\n## Systematic Derivation\n\n### Step 1: Find the LP relaxation vertices\n\nThe feasible region is bounded by the two resource constraints and the axes. I'll find all corner points.\n\n**Intersection of carpentry and finishing constraints:**\n\nFrom finishing: c = 20 − 2t\n\nSubstitute into carpentry: 4t + 3(20 − 2t) ≤ 48\n→ 4t + 60 − 6t ≤ 48\n→ −2t ≤ −12\n→ t ≥ 6\n\nSo the binding intersection occurs at t = 6, c = 20 − 12 = 8.\n\n**All vertices of the feasible region:**\n\n| Vertex | t | c | Carpentry used | Finishing used | Profit |\n|--------|---|---|----------------|----------------|--------|\n| A | 0 | 0 | 0 | 0 | $0 |\n| B | 0 | 16 | 48 | 16 | $880 |\n| C | 6 | 8 | 48 | 20 | $980 |\n| D | 12 | 0 | 48 | 24 ✗ | — |\n\n",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 121,
+        "prompt_ms": 978.953,
+        "prompt_per_token_ms": 8.090520661157024,
+        "prompt_per_second": 123.60143949709537,
+        "predicted_n": 384,
+        "predicted_ms": 12393.93,
+        "predicted_per_token_ms": 32.36013054830287,
+        "predicted_per_second": 30.902223911221057
+      },
+      "finish": "length",
+      "ttft_ms": 1001.1445940472186,
+      "elapsed": 13.395118451095186
+    }
+  ],
+  "revision": "5c9cd370bbf6c9fa4aaf4a73fd28c89df47d6098"
+}

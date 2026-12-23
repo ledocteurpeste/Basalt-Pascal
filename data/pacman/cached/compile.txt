@@ -1,0 +1,50 @@
+ Downloading crates ...
+  Downloaded version-compare v0.1.1
+  Downloaded sdl2 v0.36.0
+  Downloaded sdl2-sys v0.36.0
+   Compiling libc v0.2.192
+   Compiling cfg-if v1.0.5
+   Compiling zerocopy v0.8.66
+   Compiling version-compare v0.1.1
+   Compiling sdl2 v0.36.0
+   Compiling bitflags v1.3.2
+   Compiling lazy_static v1.5.1
+   Compiling sdl2-sys v0.36.0
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.5
+   Compiling pacman v0.1.0 (<PROJECT>)
+src/menu.rs:98:27: error: 3 positional arguments in format string, but there are 2 arguments
+src/sound.rs:1:28: error[E0432]: unresolved imports `sdl2::mixer::InitConfig`, `sdl2::mixer::OpenAudioDevice`: no `InitConfig` in `mixer`, no `OpenAudioDevice` in `mixer`
+src/sound.rs:7:28: error[E0425]: cannot find type `MixerContext` in module `sdl2::mixer`: help: a struct with a similar name exists: `Sdl2MixerContext`
+src/sound.rs:156:70: error[E0425]: cannot find value `CHANNELS_ALL` in module `sdl2::mixer`: not found in `sdl2::mixer`
+src/menu.rs:96:28: error[E0425]: cannot find value `high_scores` in this scope: not found in this scope
+src/ghost.rs:276:9: warning: unnecessary parentheses around block return value
+src/sound.rs:1:19: warning: unused import: `Channel`
+src/game.rs:9:25: warning: unused import: `MenuState`
+src/game.rs:11:5: warning: unused import: `rand::Rng`
+src/main.rs:15:5: warning: unused import: `sdl2::pixels::Color`
+src/ghost.rs:87:24: error[E0277]: cannot add-assign `f64` to `u32`: no implementation for `u32 += f64`
+src/ghost.rs:88:30: error[E0308]: mismatched types: expected `u32`, found floating-point number
+src/ghost.rs:89:30: error[E0308]: mismatched types: expected `u32`, found floating-point number
+src/sound.rs:151:16: error[E0599]: no function or associated item named `new` found for struct `Chunk` in the current scope: function or associated item not found in `Chunk`
+src/sound.rs:156:45: error[E0061]: this method takes 2 arguments but 3 arguments were supplied
+src/sound.rs:162:42: error[E0308]: mismatched types: expected `i32`, found `u8`
+src/sound.rs:162:51: error[E0061]: this method takes 2 arguments but 3 arguments were supplied
+src/sound.rs:167:30: error[E0308]: mismatched types: expected `i32`, found `u8`
+src/attract.rs:106:23: error[E0277]: cannot add `f64` to `{integer}`: no implementation for `{integer} + f64`
+src/renderer.rs:19:24: error[E0599]: no method named `solid` found for struct `Font<'ttf_module, 'rwops>` in the current scope: method not found in `Font<'_, '_>`
+src/renderer.rs:435:42: error[E0308]: mismatched types: expected `u32`, found `usize`
+src/renderer.rs:435:40: error[E0277]: cannot add `usize` to `u32`: no implementation for `u32 + usize`
+src/renderer.rs:474:33: error[E0277]: the trait bound `Point: From<Rect>` is not satisfied: the trait `From<Rect>` is not implemented for `Point`
+src/renderer.rs:498:52: error[E0277]: the trait bound `Point: From<Rect>` is not satisfied: the trait `From<Rect>` is not implemented for `Point`
+src/game.rs:492:38: error[E0599]: no variant or associated item named `Enter` found for enum `Keycode` in the current scope: variant or associated item not found in `Keycode`
+src/pacman.rs:91:34: warning: unused variable: `maze`: help: if this is intentional, prefix it with an underscore: `_maze`
+src/ghost.rs:162:9: warning: unused variable: `pinky_pos`: help: if this is intentional, prefix it with an underscore: `_pinky_pos`
+src/game.rs:312:17: error[E0499]: cannot borrow `*self` as mutable more than once at a time: second mutable borrow occurs here
+src/game.rs:240:43: warning: unused variable: `keys`: help: if this is intentional, prefix it with an underscore: `_keys`
+src/main.rs:54:9: warning: unused variable: `frame_duration`: help: if this is intentional, prefix it with an underscore: `_frame_duration`
+warning: `pacman` (bin "pacman") generated 9 warnings
+error: could not compile `pacman` (bin "pacman") due to 21 previous errors; 9 warnings emitted

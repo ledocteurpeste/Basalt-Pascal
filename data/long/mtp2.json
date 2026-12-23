@@ -1,0 +1,101 @@
+{
+  "name": "mtp2",
+  "command": [
+    "<LLAMA_SERVER>",
+    "-m",
+    "<MODEL_DIR>/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18976",
+    "-np",
+    "1",
+    "-c",
+    "4352",
+    "-t",
+    "6",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-fitt",
+    "768",
+    "--no-warmup",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+  ],
+  "rows": [
+    {
+      "prompt_id": "writing",
+      "repeat": 0,
+      "output": "# Growing Tomatoes in Containers on an Apartment Balcony: A Complete Guide\n\nThere's something deeply satisfying about plucking a sun-warm tomato off a vine you grew on your own balcony. It's entirely possible, even if you have limited space and no yard. This guide will walk you through everything you need to know, from choosing the right container to diagnosing the yellow leaves that show up at the worst possible moment.\n\n## Choosing the Right Container\n\nStart with a pot that holds at least five gallons of soil per plant. A five-gallon fabric grow bag or a rigid resin pot with drainage holes works well. If you're growing cherry or grape tomatoes, you can get away with a three-gallon container, but larger varieties like Beefsteak or Big Boy truly need the space. Make sure whatever you choose has drainage holes at the bottom—root rot is one of the fastest ways to kill a container tomato. Place saucers underneath only if your balcony can handle the extra moisture; otherwise, let excess water drain freely.\n\n## Soil Matters More Than You Think\n\nNever use garden soil in containers. It compacts, drains poorly, and may carry diseases or pests. Instead, use a high-quality potting mix formulated for containers. Look for one that includes perlite or vermiculite for aeration and water retention. Mix in a handful of slow-release granular fertilizer at planting time, and consider adding a cup of compost or worm castings to give seedlings a nutrient-rich start. Tomatoes are heavy feeders, so the quality of your soil directly determines the quality of your harvest.\n\n## Sunlight Requirements\n\nTomatoes need a minimum of six to eight hours of direct sunlight daily, with eight to ten hours being ideal for maximum fruit production. Assess your balcony's light exposure before you buy anything. A south-facing balcony in the Northern Hemisphere will give you the",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 881.536,
+        "prompt_per_token_ms": 14.941288135593219,
+        "prompt_per_second": 66.9286336576158,
+        "predicted_n": 384,
+        "predicted_ms": 16336.68,
+        "predicted_per_token_ms": 42.65451697127937,
+        "predicted_per_second": 23.444175928034337,
+        "draft_n": 386,
+        "draft_n_accepted": 190
+      },
+      "finish": "length",
+      "ttft_ms": 909.4025660306215,
+      "elapsed": 17.246295014047064
+    },
+    {
+      "prompt_id": "code",
+      "repeat": 0,
+      "output": "# LRU Cache — Dictionary + Doubly Linked List\n\n## Complete Implementation\n\n```python\n\"\"\"\nLRU (Least Recently Used) Cache\n================================\nCombines:\n  • A hash map (dict) for O(1) key → node lookup\n  • A doubly linked list to maintain recency order\n\nMost-recently-used node sits at the HEAD;\nleast-recently-used node sits at the TAIL and is evicted first.\n\"\"\"\n\nfrom typing import Optional, Any\n\n\n# ──────────────────────────────────────────────\n#  Node for the Doubly Linked List\n# ──────────────────────────────────────────────\nclass Node:\n    \"\"\"Single entry in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: Any = None, value: Any = None):\n        self.key = key\n        self.value = value\n        self.prev: Optional[\"Node\"] = None\n        self.next: Optional[\"Node\"] = None\n\n\n# ──────────────────────────────────────────────\n#  LRUCache\n# ──────────────────────────────────────────────\nclass LRUCache:\n    \"\"\"\n    Least Recently Used Cache with O(1) get and put.\n\n    Parameters\n    ----------\n    capacity : int  – maximum number of items the cache can hold (must be > 0).\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(f\"Capacity must be a positive integer, got {capacity!r}\")\n\n        self.capacity = capacity\n        self._map: dict[Any, Node] = {}          # key → Node\n\n        # Sentinel nodes simplify edge",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 924.493,
+        "prompt_per_token_ms": 15.155622950819673,
+        "prompt_per_second": 65.98211127612647,
+        "predicted_n": 384,
+        "predicted_ms": 12390.459,
+        "predicted_per_token_ms": 32.351067885117494,
+        "predicted_per_second": 30.910880702643865,
+        "draft_n": 295,
+        "draft_n_accepted": 234
+      },
+      "finish": "length",
+      "ttft_ms": 949.1825059521943,
+      "elapsed": 13.339774141903035
+    },
+    {
+      "prompt_id": "reasoning",
+      "repeat": 0,
+      "output": "# Linear Programming: Table & Chair Production\n\n## Problem Setup\n\nLet **t** = number of tables, **c** = number of chairs.\n\n**Maximize:** $Z = 90t + 55c$\n\n**Subject to:**\n\n| Constraint | Inequality |\n|---|---|\n| Carpentry | $4t + 3c \\leq 48$ |\n| Finishing | $2t + c \\leq 20$ |\n| Non-negativity | $t, c \\geq 0$, integers |\n\n---\n\n## Step 1: Find the Continuous LP Optimum (Corner-Point Method)\n\nThe optimal solution of a linear program lies at a **vertex** of the feasible region. I'll identify every vertex.\n\n### Vertices of the feasible region\n\n**Vertex A — Origin:**\n$(t, c) = (0, 0)$\n\n**Vertex B — Carpentry constraint meets c-axis** (set $t = 0$):\n$3c = 48 \\Rightarrow c = 16$. Check finishing: $0 + 16 = 16 \\leq 20$ ✓\n$(0, 16)$\n\n**Vertex C — Intersection of both constraints:**\n$$4t + 3c = 48 \\quad \\text{and} \\quad 2t + c = 20$$\n\nFrom the second equation: $c = 20 - 2t$. Substitute into the first:\n$$4t + 3(20 - 2t) = 48$$\n$$4t + 60 - 6t = 48$$\n$$-2t = -12 \\Rightarrow t = 6, \\quad c = 2",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 121,
+        "prompt_ms": 1211.698,
+        "prompt_per_token_ms": 10.01403305785124,
+        "prompt_per_second": 99.85986607223911,
+        "predicted_n": 384,
+        "predicted_ms": 11725.476,
+        "predicted_per_token_ms": 30.614819843342037,
+        "predicted_per_second": 32.66391914494559,
+        "draft_n": 282,
+        "draft_n_accepted": 242
+      },
+      "finish": "length",
+      "ttft_ms": 1238.5479079093784,
+      "elapsed": 12.964197638910264
+    }
+  ],
+  "revision": "5c9cd370bbf6c9fa4aaf4a73fd28c89df47d6098"
+}

@@ -1,0 +1,11 @@
+# Cargo.toml
+[package]
+name = "pacman"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+
+[profile.release]
+opt-level = 2

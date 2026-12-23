@@ -1,0 +1,91 @@
+{
+  "name": "fp16kv",
+  "command": [
+    "<LLAMA_SERVER>",
+    "-m",
+    "<MODEL_DIR>/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18976",
+    "-np",
+    "1",
+    "-c",
+    "4352",
+    "-t",
+    "6",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "-fitt",
+    "768",
+    "--no-warmup",
+    "-b",
+    "512",
+    "-ub",
+    "128"
+  ],
+  "rows": [
+    {
+      "prompt_id": "writing",
+      "repeat": 0,
+      "output": "# Growing Tomatoes in Containers on an Apartment Balcony: A Complete Guide\n\nGrowing your own tomatoes on a balcony is one of the most rewarding urban gardening experiences. With the right container, soil, and care routine, you can harvest fresh, flavorful tomatoes even in a compact apartment space. This guide walks you through every stage of the process, from choosing the right pot to solving the problems that inevitably arise.\n\n## Choosing the Right Container\n\nTomatoes need substantial root space to thrive. Select a container that holds at least five gallons of soil, though seven to ten gallons is ideal for larger varieties. Drainage holes are non-negotiable—tomatoes sitting in water will develop root rot within days. Place a saucer beneath the pot to catch excess runoff and protect your balcony floor. Consider using fabric grow bags as an alternative; they offer excellent drainage and allow roots to breathe, though they dry out faster than terracotta or plastic pots.\n\nFor determinate (bush) varieties, which grow to a compact size and produce fruit over a short window, a five-gallon pot works well. Indeterminate (vine) varieties like Cherry Tomato or Big Boy will keep growing taller and producing fruit all season, so give them at least a ten-gallon container and plan to install a stake or cage for support.\n\n## Soil and Nutrition\n\nNever use garden soil in containers. It compacts, drains poorly, and may carry pests or diseases. Instead, use a high-quality potting mix formulated for containers. Look for one that includes perlite or vermiculite for aeration and water retention. Mix in a handful of slow-release granular fertilizer at planting time, and supplement with a liquid fertilizer every two weeks once flowering begins.\n\nTomatoes are heavy feeders. A balanced organic fertilizer with an NPK ratio around 5-5-5 works well during vegetative growth.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 816.997,
+        "prompt_per_token_ms": 13.847406779661016,
+        "prompt_per_second": 72.21568745050472,
+        "predicted_n": 384,
+        "predicted_ms": 14687.471,
+        "predicted_per_token_ms": 38.34848825065274,
+        "predicted_per_second": 26.07664723218858
+      },
+      "finish": "length",
+      "ttft_ms": 842.3352390527725,
+      "elapsed": 15.52990740898531
+    },
+    {
+      "prompt_id": "code",
+      "repeat": 0,
+      "output": "# LRU Cache — Dictionary + Doubly Linked List\n\n## Full Implementation\n\n```python\n\"\"\"\nLRU (Least Recently Used) Cache\n================================\nCombines:\n  • A hash map (dict)  → O(1) key lookup\n  • A doubly linked list → O(1) reordering & eviction\n\nBoth `get` and `put` run in O(1) time.\n\"\"\"\n\nfrom typing import Optional\n\n\n# ──────────────────────────────────────────────\n#  Node for the doubly linked list\n# ──────────────────────────────────────────────\nclass Node:\n    \"\"\"Single entry in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: object = None, value: object = None):\n        self.key = key\n        self.value = value\n        self.prev: Optional[\"Node\"] = None\n        self.next: Optional[\"Node\"] = None\n\n\n# ──────────────────────────────────────────────\n#  LRUCache\n# ──────────────────────────────────────────────\nclass LRUCache:\n    \"\"\"\n    Least Recently Used Cache.\n\n    Parameters\n    ----------\n    capacity : int  – maximum number of entries (must be > 0).\n\n    Raises\n    ------\n    ValueError  – if capacity is not a positive integer.\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(f\"Capacity must be a positive integer, got {capacity!r}\")\n\n        self.capacity = capacity\n        self.size = 0\n\n        # Hash map: key → Node\n        self.cache: dict = {}\n\n        # Sentinel nodes eliminate edge",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 851.192,
+        "prompt_per_token_ms": 13.953967213114755,
+        "prompt_per_second": 71.66420737037002,
+        "predicted_n": 384,
+        "predicted_ms": 14536.522,
+        "predicted_per_token_ms": 37.954365535248044,
+        "predicted_per_second": 26.347430286281682
+      },
+      "finish": "length",
+      "ttft_ms": 874.7450249502435,
+      "elapsed": 15.411338352016173
+    },
+    {
+      "prompt_id": "reasoning",
+      "repeat": 0,
+      "output": "# Optimal Production Plan: Tables and Chairs\n\n## Setting Up the Problem\n\nLet me define:\n- **t** = number of tables produced\n- **c** = number of chairs produced\n\n**Objective:** Maximize profit = 90t + 55c\n\n**Constraints:**\n1. Carpentry: 4t + 3c ≤ 48\n2. Finishing: 2t + 1c ≤ 20\n3. t ≥ 0, c ≥ 0, integers\n\n## Systematic Derivation\n\n### Step 1: Find the LP relaxation vertices\n\nThe feasible region is bounded by the two resource constraints and the axes. I'll find all corner points.\n\n**Intersection of carpentry and finishing constraints:**\n\nFrom finishing: c = 20 − 2t\n\nSubstitute into carpentry: 4t + 3(20 − 2t) ≤ 48\n→ 4t + 60 − 6t ≤ 48\n→ −2t ≤ −12\n→ t ≥ 6\n\nSo the binding intersection is at t = 6, c = 20 − 12 = **8**.\n\n**Other vertices:**\n- **A:** (0, 0) → profit = $0\n- **B:** (0, 16) — carpentry constraint: 3c = 48 → c = 16; finishing: 16 ≤ 20 ✓ → profit = $880\n- **C:** (6, 8) — intersection point → profit = 90(6) + 55(8) = 540 + 440 = **$980**\n- **D:** (10, 0) — carpentry",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 121,
+        "prompt_ms": 1115.222,
+        "prompt_per_token_ms": 9.216710743801652,
+        "prompt_per_second": 108.4985769649451,
+        "predicted_n": 384,
+        "predicted_ms": 14528.737,
+        "predicted_per_token_ms": 37.93403916449086,
+        "predicted_per_second": 26.361548151088428
+      },
+      "finish": "length",
+      "ttft_ms": 1145.9441740298644,
+      "elapsed": 15.674797251005657
+    }
+  ],
+  "revision": "5c9cd370bbf6c9fa4aaf4a73fd28c89df47d6098"
+}

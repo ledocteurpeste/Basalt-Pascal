@@ -1,0 +1,40 @@
+   Compiling pacman v0.1.0 (<PROJECT>)
+src/sound.rs:52:49: error[E0425]: cannot find type `AudioStream` in this scope: not found in this scope
+src/game.rs:5:35: warning: unused import: `Ghost`
+src/pacman.rs:3:25: warning: unused import: `TileType`
+src/ghosts.rs:3:25: warning: unused import: `TileType`
+src/game.rs:147:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:290:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:468:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:527:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:586:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:620:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:670:9: error[E0061]: this function takes 1 argument but 4 arguments were supplied
+src/game.rs:723:9: error[E0425]: cannot find function `draw_triangle_fan` in this scope: help: a function with a similar name exists: `draw_triangle`
+src/game.rs:754:9: error[E0425]: cannot find function `draw_triangle_fan` in this scope: help: a function with a similar name exists: `draw_triangle`
+src/pacman.rs:224:9: error[E0425]: cannot find function `draw_triangle_fan` in this scope: help: a function with a similar name exists: `draw_triangle`
+src/ghosts.rs:228:45: error[E0308]: mismatched types: expected `u32`, found `usize`
+src/ghosts.rs:230:46: error[E0277]: the type `[{float}]` cannot be indexed by `u32`: slice indices are of type `usize` or ranges of `usize`
+src/ghosts.rs:418:41: error[E0308]: mismatched types: expected `f32`, found `f64`
+src/ghosts.rs:444:43: error[E0308]: mismatched types: expected `f32`, found `f64`
+src/ghosts.rs:444:41: error[E0277]: cannot add `f64` to `f32`: no implementation for `f32 + f64`
+src/ghosts.rs:449:13: error[E0425]: cannot find function `draw_triangle_fan` in this scope: help: a function with a similar name exists: `draw_triangle`
+src/sound.rs:20:48: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:24:47: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:28:48: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:32:47: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:36:47: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:40:47: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:44:48: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:48:47: error[E0308]: mismatched types: expected `PlaySoundParams`, found `Option<_>`
+src/sound.rs:56:5: error[E0433]: failed to resolve: use of undeclared type `AudioStream`: use of undeclared type `AudioStream`
+src/ui.rs:50:13: error[E0425]: cannot find function `draw_triangle_fan` in this scope: help: a function with a similar name exists: `draw_triangle`
+src/game.rs:217:80: warning: unused variable: `phase`: help: if this is intentional, prefix it with an underscore: `_phase`
+src/game.rs:227:17: warning: unused variable: `ghost_color`: help: if this is intentional, prefix it with an underscore: `_ghost_color`
+src/game.rs:246:39: warning: unused variable: `phase`: help: if this is intentional, prefix it with an underscore: `_phase`
+src/game.rs:246:51: warning: unused variable: `cycle`: help: if this is intentional, prefix it with an underscore: `_cycle`
+src/maze.rs:170:13: warning: unused variable: `wall_color`: help: if this is intentional, prefix it with an underscore: `_wall_color`
+src/pacman.rs:92:52: warning: unused variable: `ghost_manager`: help: if this is intentional, prefix it with an underscore: `_ghost_manager`
+src/fruit.rs:95:53: warning: unused variable: `level`: help: if this is intentional, prefix it with an underscore: `_level`
+warning: `pacman` (bin "pacman") generated 10 warnings
+error: could not compile `pacman` (bin "pacman") due to 27 previous errors; 10 warnings emitted

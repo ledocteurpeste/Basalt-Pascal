@@ -1,0 +1,44 @@
+[
+  {
+    "prompt": "writing",
+    "cache": {
+      "predicted_per_second": 31.47916159810084,
+      "prompt_per_second": 93.3405532822706,
+      "ttft_ms": 662.6073249499314,
+      "decode_range": [
+        31.374276026293117,
+        31.584047169908565
+      ]
+    },
+    "decode_gain_pct": 22.35817025680147,
+    "same_text": false
+  },
+  {
+    "prompt": "code",
+    "cache": {
+      "predicted_per_second": 30.633105186602542,
+      "prompt_per_second": 86.16103420448056,
+      "ttft_ms": 735.4696855181828,
+      "decode_range": [
+        30.689606680237933,
+        30.57660369296715
+      ]
+    },
+    "decode_gain_pct": 18.45293521265956,
+    "same_text": false
+  },
+  {
+    "prompt": "reasoning",
+    "cache": {
+      "predicted_per_second": 30.67557630871461,
+      "prompt_per_second": 123.87389614702582,
+      "ttft_ms": 1008.3859934820794,
+      "decode_range": [
+        30.265468459667826,
+        31.085684157761392
+      ]
+    },
+    "decode_gain_pct": 23.32269744484028,
+    "same_text": false
+  }
+]

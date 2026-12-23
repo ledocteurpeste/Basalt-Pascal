@@ -1,0 +1,92 @@
+{
+  "name": "controlA2",
+  "command": [
+    "<LLAMA_SERVER>",
+    "-m",
+    "<MODEL_DIR>/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18976",
+    "-np",
+    "1",
+    "-c",
+    "4352",
+    "-t",
+    "6",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-fitt",
+    "768",
+    "--no-warmup",
+    "-b",
+    "512",
+    "-ub",
+    "128"
+  ],
+  "rows": [
+    {
+      "prompt_id": "writing",
+      "repeat": 0,
+      "output": "# Growing Tomatoes in Containers on an Apartment Balcony: A Complete Guide\n\nGrowing your own tomatoes on a balcony might seem like a challenge, but with the right approach, you can harvest fresh, homegrown fruit from even the smallest outdoor space. This guide walks you through everything you need to know, from choosing the right container to solving the problems that inevitably arise.\n\n## Choosing the Right Container\n\nContainer size matters more than almost anything else. Tomatoes have extensive root systems and need room to develop. Use a pot that holds at least five gallons of soil, with a minimum diameter of twelve inches. Larger containers—fifteen gallons or more—produce better results because they retain moisture longer and give roots more space to expand. Make sure your pot has drainage holes at the bottom. Without them, roots sit in water and rot. Place a saucer underneath to catch runoff, or set the pot on a tray to protect your balcony floor.\n\nFor indeterminate varieties (the ones that grow tall and keep producing fruit all season), consider staking or caging your tomato inside the container. A tomato cage that fits inside the pot is the easiest solution. Determinate (bush) varieties grow shorter and need slightly less support, making them a good choice for beginners working with limited space.\n\n## Soil and Fertilization\n\nNever use garden soil in containers. It compacts, drains poorly, and may carry diseases or pests. Instead, use a high-quality potting mix or container potting soil. These blends contain compost, peat moss or coco coir, and perlite or vermiculite for aeration and drainage.\n\nTomatoes are heavy feeders. Mix a slow-release granular fertilizer into the soil at planting time, following the package directions. After the first flowers appear, switch to a liquid fertilizer with a lower nitrogen ratio—look for something around 5-",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 878.672,
+        "prompt_per_token_ms": 14.892745762711865,
+        "prompt_per_second": 67.14678514849682,
+        "predicted_n": 384,
+        "predicted_ms": 14941.941,
+        "predicted_per_token_ms": 39.01290078328982,
+        "predicted_per_second": 25.632546668468308
+      },
+      "finish": "length",
+      "ttft_ms": 904.9992440268397,
+      "elapsed": 15.847041134024039
+    },
+    {
+      "prompt_id": "code",
+      "repeat": 0,
+      "output": "# LRU Cache — Dictionary + Doubly Linked List\n\n## Complete Implementation\n\n```python\n\"\"\"\nLRU (Least Recently Used) Cache\n================================\nData Structures:\n  - Hash Map (dict): O(1) key → node lookup\n  - Doubly Linked List: O(1) reordering & eviction\n\nInvariant:\n  head ↔ most-recently-used  ...  least-recently-used ↔ tail\n  (tail sentinel is the eviction candidate)\n\"\"\"\n\nfrom typing import Optional\n\n\n# ──────────────────────────────────────────────\n# Node for the Doubly Linked List\n# ──────────────────────────────────────────────\nclass Node:\n    \"\"\"Doubly-linked list node holding a single key-value pair.\"\"\"\n\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int = 0, value: int = 0):\n        self.key = key\n        self.value = value\n        self.prev: Optional[\"Node\"] = None\n        self.next: Optional[\"Node\"] = None\n\n    def __repr__(self) -> str:\n        return f\"Node(key={self.key!r}, value={self.value!r})\"\n\n\n# ──────────────────────────────────────────────\n# LRU Cache\n# ──────────────────────────────────────────────\nclass LRUCache:\n    \"\"\"\n    LRU Cache backed by:\n      • a dict  for O(1) key → Node lookup\n      • a doubly-linked list for O(1) reordering / eviction\n\n    Parameters\n    ----------\n    capacity : int  — maximum number of entries (must be > 0)\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        if not isinstance(capacity",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 885.646,
+        "prompt_per_token_ms": 14.5187868852459,
+        "prompt_per_second": 68.87627788077856,
+        "predicted_n": 384,
+        "predicted_ms": 15132.127,
+        "predicted_per_token_ms": 39.50946997389034,
+        "predicted_per_second": 25.310387627595247
+      },
+      "finish": "length",
+      "ttft_ms": 909.5361180370674,
+      "elapsed": 16.04178302094806
+    },
+    {
+      "prompt_id": "reasoning",
+      "repeat": 0,
+      "output": "# Optimal Production Plan: Tables and Chairs\n\n## Setting Up the Problem\n\nLet me define:\n- **t** = number of tables produced\n- **c** = number of chairs produced\n\n**Objective:** Maximize profit = 90t + 55c\n\n**Constraints:**\n1. Carpentry: 4t + 3c ≤ 48\n2. Finishing: 2t + 1c ≤ 20\n3. t ≥ 0, c ≥ 0, integers\n\n## Systematic Derivation\n\n### Step 1: Find the feasible region vertices (LP relaxation)\n\n**Intersection of carpentry and finishing constraints:**\n\nFrom finishing: c = 20 − 2t\n\nSubstitute into carpentry: 4t + 3(20 − 2t) ≤ 48\n→ 4t + 60 − 6t ≤ 48\n→ −2t ≤ −12\n→ t ≥ 6\n\nSo the binding intersection occurs at t = 6, c = 20 − 12 = 8.\n\n**Other vertices:**\n- **Origin:** (0, 0) → profit = $0\n- **Carpentry constraint with c = 0:** 4t = 48 → t = 12, but check finishing: 2(12) = 24 > 20 ✗. So carpentry alone doesn't bind at c = 0.\n- **Finishing constraint with c = 0:** 2t = 20 → t = 10, check carpentry: 4(10) = 40 ≤ 48 ✓ → **(10, 0)**\n- **Finishing constraint with t = 0:** c =",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 121,
+        "prompt_ms": 1138.532,
+        "prompt_per_token_ms": 9.409355371900826,
+        "prompt_per_second": 106.27720608643412,
+        "predicted_n": 384,
+        "predicted_ms": 14935.791,
+        "predicted_per_token_ms": 38.99684334203655,
+        "predicted_per_second": 25.64310119229708
+      },
+      "finish": "length",
+      "ttft_ms": 1169.7105428902432,
+      "elapsed": 16.105607646983117
+    }
+  ],
+  "revision": "5c9cd370bbf6c9fa4aaf4a73fd28c89df47d6098",
+  "quality_passed": false
+}

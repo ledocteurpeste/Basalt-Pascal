@@ -1,0 +1,94 @@
+{
+  "name": "cache",
+  "command": [
+    "<LLAMA_SERVER>",
+    "-m",
+    "<MODEL_DIR>/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18976",
+    "-np",
+    "1",
+    "-c",
+    "4352",
+    "-t",
+    "6",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-fitt",
+    "768",
+    "--no-warmup",
+    "-b",
+    "512",
+    "-ub",
+    "128",
+    "--moe-cache-fit",
+    "--moe-cache-cpu-share",
+    "0"
+  ],
+  "rows": [
+    {
+      "prompt_id": "writing",
+      "repeat": 0,
+      "output": "# Growing Tomatoes in Containers on an Apartment Balcony: A Complete Guide\n\nGrowing your own tomatoes on a balcony might seem like a challenge, but with the right approach, you can harvest fresh, homegrown fruit from even the smallest outdoor space. This guide walks you through every step, from choosing the right container to solving the problems that inevitably arise.\n\n## Choosing the Right Container\n\nContainer size matters more than almost anything else. Tomatoes have extensive root systems and need room to develop. Use a pot that holds at least five gallons of soil, with a minimum diameter of twelve inches. Larger containers—fifteen gallons or more—produce better results because they retain moisture longer and give roots more space to expand. Make sure your pot has drainage holes at the bottom. Without them, roots sit in water and rot. Place a saucer underneath to catch runoff, or set the pot on a brick to allow air circulation beneath it.\n\nFor balcony safety, consider wind. Large terracotta pots are beautiful but heavy and stable. Lightweight plastic pots can tip over in gusts. If you use plastic, stake the pot or position it against a wall.\n\n## Selecting the Right Variety\n\nNot all tomatoes suit container life. Choose determinate (bush) varieties or dwarf cultivars bred specifically for pots. Cherry tomatoes like Tiny Tim, Sun Gold, and Red Cherry are forgiving and productive in small spaces. If you want larger slicing tomatoes, look for bush types like Patio, Tiny Pete, or Stupice. Indeterminate varieties that grow six feet tall on vines are possible in containers, but they require very large pots (twenty gallons minimum) and sturdy trellising, which may not be practical on a narrow balcony.\n\n## Soil and Fertilization\n\nNever fill a container with garden soil. It compacts in pots, drains poorly, and may carry diseases or weed seeds.",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 720.926,
+        "prompt_per_token_ms": 12.219084745762713,
+        "prompt_per_second": 81.83919015266476,
+        "predicted_n": 384,
+        "predicted_ms": 13286.004,
+        "predicted_per_token_ms": 34.689305483028726,
+        "predicted_per_second": 28.827328367506137
+      },
+      "finish": "length",
+      "ttft_ms": 742.3038600245491,
+      "elapsed": 14.028468760079704
+    },
+    {
+      "prompt_id": "code",
+      "repeat": 0,
+      "output": "# LRU Cache from Scratch — Dictionary + Doubly Linked List\n\n## Complete Implementation\n\n```python\n\"\"\"\nLRU (Least Recently Used) Cache\n================================\nUses a doubly linked list + hash map for O(1) get and put.\n\nHow it works:\n  - The doubly linked list maintains usage order.\n    • Most recently used  →  near the HEAD\n    • Least recently used →  near the TAIL (evicted first)\n  - The dictionary maps key → Node for O(1) lookup.\n\"\"\"\n\nfrom typing import Optional\n\n\n# ──────────────────────────────────────────────\n#  Node for the Doubly Linked List\n# ──────────────────────────────────────────────\nclass Node:\n    \"\"\"A single node holding a key-value pair with prev/next pointers.\"\"\"\n\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int = -1, value: int = -1):\n        self.key = key\n        self.value = value\n        self.prev: Optional[\"Node\"] = None\n        self.next: Optional[\"Node\"] = None\n\n\n# ──────────────────────────────────────────────\n#  LRU Cache\n# ──────────────────────────────────────────────\nclass LRUCache:\n    \"\"\"\n    LRU Cache with O(1) get and put.\n\n    Parameters\n    ----------\n    capacity : int  — maximum number of items the cache can hold.\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        if capacity <= 0:\n            raise ValueError(f\"Capacity must be a positive integer, got {capacity}\")\n\n        self.capacity = capacity\n        self.size = 0\n\n        # Hash map: key → Node\n        self",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 813.199,
+        "prompt_per_token_ms": 13.331131147540983,
+        "prompt_per_second": 75.01238934135434,
+        "predicted_n": 384,
+        "predicted_ms": 14287.961,
+        "predicted_per_token_ms": 37.30538120104438,
+        "predicted_per_second": 26.805784254310325
+      },
+      "finish": "length",
+      "ttft_ms": 836.2766889622435,
+      "elapsed": 15.124324387987144
+    },
+    {
+      "prompt_id": "reasoning",
+      "repeat": 0,
+      "output": "# Optimal Production Plan: Tables and Chairs\n\n## Setting Up the Problem\n\nLet me define:\n- **t** = number of tables produced\n- **c** = number of chairs produced\n\n**Objective:** Maximize profit = 90t + 55c\n\n**Constraints:**\n1. Carpentry: 4t + 3c ≤ 48\n2. Finishing: 2t + 1c ≤ 20\n3. t ≥ 0, c ≥ 0, integers\n\n## Systematic Derivation\n\n### Step 1: Find the feasible region vertices (LP relaxation)\n\n**Intersection of carpentry and finishing constraints:**\n\nFrom finishing: c = 20 − 2t\n\nSubstitute into carpentry: 4t + 3(20 − 2t) ≤ 48\n→ 4t + 60 − 6t ≤ 48\n→ −2t ≤ −12\n→ t ≥ 6\n\nSo the binding intersection occurs at t = 6, c = 20 − 12 = 8.\n\n**Other vertices:**\n- **Origin:** (0, 0) → profit = $0\n- **Carpentry constraint with c = 0:** 4t = 48 → t = 12, but finishing: 2(12) = 24 > 20 ✗. So carpentry alone can't give t = 12.\n- **Finishing constraint with c = 0:** 2t = 20 → t = 10, carpentry: 4(10) = 40 ≤ 48 ✓ → **(10, 0)**\n- **Carpentry constraint with t = 0:** 3c",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 121,
+        "prompt_ms": 1031.795,
+        "prompt_per_token_ms": 8.527231404958679,
+        "prompt_per_second": 117.27135719789298,
+        "predicted_n": 384,
+        "predicted_ms": 14208.185,
+        "predicted_per_token_ms": 37.09708877284595,
+        "predicted_per_second": 26.956293150743743
+      },
+      "finish": "length",
+      "ttft_ms": 1054.2684090323746,
+      "elapsed": 15.262519760988653
+    }
+  ],
+  "revision": "5c9cd370bbf6c9fa4aaf4a73fd28c89df47d6098"
+}

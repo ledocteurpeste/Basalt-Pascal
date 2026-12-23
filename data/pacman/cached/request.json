@@ -1,0 +1,19 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Write a 1:1 recreation of Pac-man, the 80's arcade classic written in Rust, I want the exact colors, animations, controls, and sounds. I want the exact high-score system and menu, the intro when you pressed start, the attract screen which introduced the characters."
+    }
+  ],
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": -1,
+  "cache_prompt": false,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

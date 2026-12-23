@@ -1,0 +1,45 @@
+[
+  {
+    "name": "arithmetic",
+    "expected": {
+      "passengers": 23
+    },
+    "output": "{\"passengers\": 23}",
+    "passed": true,
+    "finish": "stop"
+  },
+  {
+    "name": "optimization",
+    "expected": {
+      "tables": 6,
+      "chairs": 8,
+      "profit": 980
+    },
+    "output": "```json\n{\n  \"tables\": 8,\n  \"chairs\": 4,\n  \"profit\": 940\n}\n```",
+    "passed": false,
+    "finish": "stop"
+  },
+  {
+    "name": "deduplication",
+    "expected": [
+      4,
+      2,
+      1,
+      9,
+      0
+    ],
+    "output": "```json\n[4, 2, 1, 9, 0]\n```",
+    "passed": true,
+    "finish": "stop"
+  },
+  {
+    "name": "reading",
+    "expected": {
+      "location": "Juniper",
+      "count": 23
+    },
+    "output": "```json\n{\"location\": \"Juniper\", \"count\": 23}\n```",
+    "passed": true,
+    "finish": "stop"
+  }
+]
