@@ -16,7 +16,7 @@ python3 bench/summarize.py runs
 
 The default workload uses three varied prompts, 384 generated tokens per response and four short scored checks. It includes a short warmup and disables thinking. A test that hits the token cap measures sustained generation rather than a completed task. JSON reports preserve response text and timings. Raw server logs remain local in runs/ and may contain machine-specific paths. They should be reviewed and redacted before sharing.
 
-To repeat the exact Pac-Man generation, use the full prompt stored in data/pacman/baseline/request.json and a 33,024-token context without a generation cap.
+To repeat the exact Pac-Man generation, use the PACMAN prompt constant in bench/run.py and a 33,024-token context without a generation cap.
 
 ```bash
 python3 bench/run.py pacman-baseline --server /path/to/llama-server --model /path/to/model.gguf --workload pacman --context 33024 --repeats 1
@@ -25,4 +25,4 @@ python3 bench/extract_rust.py runs/pacman-baseline
 cargo build --release --manifest-path runs/pacman-baseline/project/Cargo.toml
 ```
 
-Compile the generated source unchanged to assess build success. The archived projects in data/pacman failed. They are test artifacts, and their runtime behavior has not been validated.
+Compile the generated source unchanged to assess build success. Prior full-generation artifacts were excluded from this publication because competing inference activity was recorded. New generated projects must be assessed independently.

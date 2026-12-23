@@ -1,8 +1,0 @@
-[package]
-name = "pacman"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-sdl2 = { version = "0.36", features = ["mixer", "ttf"] }
-rand = "0.8"

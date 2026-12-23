@@ -43,16 +43,12 @@ Arithmetic, deduplication and supplied-text reading passed. The integer producti
 
 The data directory also contains single-repetition sweeps of CPU thread counts, KV formats, expert-cache sharing and MTP. Some configurations changed output text. Four CPU threads regressed. Twelve threads were inconsistent. Uncached MTP helped programming and reasoning but slowed writing. These points guided candidate selection and were not promoted to independent confirmation.
 
-## Exact-prompt coding test
+## Excluded runs
 
-The full prompt and output are retained in data/pacman. Each generation used 33,024 context, no output cap, no thinking and no MTP. Both finished naturally without prompt truncation. The generated files were extracted using explicit filenames and filename comments. No fixes were applied before compilation. The baseline resolved macroquad 0.4.16. The cached project resolved SDL2 0.36.0. Cargo.lock files preserve the resolved Rust dependencies.
-
-The first cached build attempt stopped at an uncached dependency. Compilation was repeated after downloading the declared Rust dependency and then reported 21 source errors. Complete baseline extraction reported 27 source errors. No successful link or playable executable was produced. A model's own error review is preserved as an unverified generated response alongside checked notes.
+Full-generation coding runs with recorded competing inference activity were removed from the current publication. Their timings, generated outputs, compiler results and model review are excluded from the published dataset and conclusions.
 
 ## Limitations
 
-Complete workload isolation was not certified during the longer comparison. Continuous process observations in the subsequent Pac-Man test detected competing inference activity. The published Pac-Man rates are therefore observational. They cannot be used as a clean causal measurement of cache speedup. Interference cannot be reliably removed by correcting the reported numbers afterward.
-
-The different generated project lengths and frameworks further limit comparisons of full-task duration and quality. Successful text generation, compiler error counts and functional gameplay are distinct outcomes. Fewer compiler errors do not establish a better game or higher model quality.
+Complete workload isolation was not certified during the longer comparison. It is retained as preliminary observational evidence. No retained result is labeled as a verified isolated measurement. A fresh run with competing processes monitored throughout is required to support a stronger performance claim.
 
 Device utilization and memory observations were device-wide. Background workloads can affect CPU scheduling, host bandwidth, available VRAM, allocation decisions and GPU execution. The public subset omits raw process information, precise sample timestamps and unrelated application details. Measurements were not rescaled or corrected during redaction.

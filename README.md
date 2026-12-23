@@ -2,7 +2,7 @@
 
 **Status — experimental testing. Results are preliminary and require independent reproduction.**
 
-This repository publishes Pascal GPU inference measurements, sanitized test evidence and a portable benchmark harness. The large-model experiments use the same unmodified llama.cpp build with different execution settings. The cache improvement comes from llama.cpp's existing expert cache and CPU/GPU work sharing. A complete native Basalt model engine for Pascal has not been established by these tests.
+This repository publishes Pascal GPU inference measurements, sanitized test evidence and a portable benchmark harness. The large-model experiments use the same unmodified llama.cpp build with different execution settings. The cached configuration uses llama.cpp's existing expert cache and CPU/GPU work sharing. A complete native Basalt model engine for Pascal has not been established by these tests.
 
 ## Test machine
 
@@ -34,25 +34,16 @@ The comparison used writing, coding and reasoning prompts with 384 generated tok
 
 All long responses reached the 384-token cap, so this series measures sustained generation speed rather than completed-task success. Long output text differed between configurations. Four separate short correctness checks produced identical answers in all comparison blocks, scoring 3/4. Both configurations failed the same production optimization problem. This small check does not establish general quality equivalence.
 
-## Full Pac-Man generation test
+## Excluded runs
 
-The exact prompt requested a 1:1 recreation of the arcade game in Rust, including colors, animation, controls, sound, high scores, menus, the start sequence and character introduction screen. Both configurations used a 33,024-token context without a generation cap and finished naturally.
+The full-generation coding runs were excluded because competing inference activity was recorded. Their measurements, generated projects and follow-up analysis have been removed from the current publication. They are not used to support the reported observations.
 
-| Configuration | Generated tokens | Observed decode tok/s | Generation time | Unchanged compilation |
-|---|---:|---:|---:|---|
-| Baseline CUDA | 23,490 | 22.06 | 17.77 min | Failed, 27 errors |
-| Cached CUDA | 30,741 | 26.17 | 19.59 min | Failed, 21 errors |
-
-**This was not an isolated performance comparison.** Another inference workload was observed during these runs. Different response lengths and frameworks also prevent a direct comparison of completion time. The baseline generated macroquad code and the cached run generated SDL2 code. Neither project produced a playable binary. Exact arcade behavior and output quality were not demonstrated.
-
-A separate model review correctly identified several invalid APIs, but also suggested an unavailable function. Its explanation is included with independently checked notes. No repair suggestions were applied to the generated projects.
+The earlier three-prompt comparison remains preliminary because workload isolation was not certified. It should not be described as a confirmed isolated benchmark.
 
 ## Evidence and reproduction
 
 * [Methodology and limitations](docs/methodology.md)
 * [Long generation records](data/long/)
-* [Exact Pac-Man prompt, responses, source and compiler output](data/pacman/)
-* [Checked model diagnosis](data/pacman/diagnosis/verification.md)
 * [Portable benchmark instructions](bench/README.md)
 * [Data redaction notes](data/README.md)
 
