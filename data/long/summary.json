@@ -1,6 +1,15 @@
 [
   {
     "prompt": "writing",
+    "baseline": {
+      "predicted_per_second": 25.72706140671552,
+      "prompt_per_second": 69.17453905184684,
+      "ttft_ms": 881.4555240096524,
+      "decode_range": [
+        25.82157614496273,
+        25.632546668468308
+      ]
+    },
     "cache": {
       "predicted_per_second": 31.47916159810084,
       "prompt_per_second": 93.3405532822706,
@@ -15,6 +24,15 @@
   },
   {
     "prompt": "code",
+    "baseline": {
+      "predicted_per_second": 25.860992918078956,
+      "prompt_per_second": 70.48840127992128,
+      "ttft_ms": 890.0627985130996,
+      "decode_range": [
+        26.411598208562665,
+        25.310387627595247
+      ]
+    },
     "cache": {
       "predicted_per_second": 30.633105186602542,
       "prompt_per_second": 86.16103420448056,
@@ -29,6 +47,15 @@
   },
   {
     "prompt": "reasoning",
+    "baseline": {
+      "predicted_per_second": 24.874233976624758,
+      "prompt_per_second": 107.4640781890877,
+      "ttft_ms": 1154.0842374088243,
+      "decode_range": [
+        24.105366760952432,
+        25.64310119229708
+      ]
+    },
     "cache": {
       "predicted_per_second": 30.67557630871461,
       "prompt_per_second": 123.87389614702582,
